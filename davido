@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GlobalJobs · Apply abroad</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: #f5f7fb;
+      color: #1e293b;
+      line-height: 1.5;
+    }
+
+    /* header */
+    .navbar {
+      background: white;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.7rem;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .logo i {
+      color: #2563eb;
+      font-size: 1.8rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      font-weight: 500;
+      color: #334155;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: inherit;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #2563eb;
+    }
+
+    .badge {
+      background: #dbeafe;
+      color: #1e40af;
+      padding: 0.3rem 0.9rem;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2rem 2rem 3rem;
+    }
+
+    /* hero */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 3.5rem;
+      background: linear-gradient(135deg, #ffffff 0%, #f0f6ff 100%);
+      border-radius: 32px;
+      padding: 2.5rem 3rem;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+    }
+
+    .hero-content {
+      flex: 1 1 300px;
+    }
+
+    .hero h1 {
+      font-size: 2.6rem;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+      color: #0b1e3a;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 span {
+      color: #2563eb;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: #475569;
+      max-width: 550px;
+      margin-bottom: 2rem;
+    }
+
+    .fee-notice {
+      background: #fff7ed;
+      border-left: 5px solid #f97316;
+      padding: 1.2rem 1.5rem;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+      margin-bottom: 2rem;
+    }
+
+    .fee-notice i {
+      font-size: 2rem;
+      color: #f97316;
+    }
+
+    .fee-notice strong {
+      font-size: 1.1rem;
+    }
+
+    .fee-amount {
+      font-weight: 800;
+      font-size: 1.7rem;
+      color: #0f172a;
+      line-height: 1;
+    }
+
+    .hero-stats {
+      flex: 0 1 260px;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      background: white;
+      padding: 1.8rem 2rem;
+      border-radius: 24px;
+      box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.08);
+      border: 1px solid #eef2f6;
+    }
+
+    .stat-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .stat-icon {
+      background: #eef4ff;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #2563eb;
+      font-size: 1.4rem;
+    }
+
+    .stat-text {
+      font-weight: 600;
+    }
+
+    .stat-text small {
+      display: block;
+      font-weight: 400;
+      color: #64748b;
+      font-size: 0.85rem;
+    }
+
+    /* job listings */
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.8rem;
+    }
+
+    .section-title h2 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .section-title span {
+      color: #64748b;
+      font-weight: 500;
+      background: #e9eef4;
+      padding: 0.4rem 1rem;
+      border-radius: 30px;
+      font-size: 0.9rem;
+    }
+
+    .job-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .job-card {
+      background: white;
+      border-radius: 24px;
+      padding: 1.5rem;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.03);
+      border: 1px solid #e9eef4;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .job-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 35px -8px rgba(0, 0, 0, 0.08);
+      border-color: #cbd5e1;
+    }
+
+    .job-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .company-logo {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      color: #2563eb;
+      font-weight: 600;
+    }
+
+    .job-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+      margin-bottom: 0.2rem;
+    }
+
+    .company-name {
+      color: #64748b;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .job-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem 1.2rem;
+      margin: 1rem 0 1.3rem;
+      font-size: 0.9rem;
+      color: #475569;
+    }
+
+    .job-meta i {
+      width: 18px;
+      color: #2563eb;
+    }
+
+    .job-meta span {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .job-footer {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid #eef2f6;
+      padding-top: 1rem;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .salary {
+      font-weight: 700;
+      color: #0f172a;
+      background: #f1f5f9;
+      padding: 0.25rem 0.8rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+    }
+
+    .btn-apply {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 0.7rem 1.5rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.25);
+    }
+
+    .btn-apply i {
+      font-size: 0.9rem;
+    }
+
+    .btn-apply:hover {
+      background: #1d4ed8;
+    }
+
+    .btn-apply:active {
+      transform: scale(0.97);
+    }
+
+    /* payment modal */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.2s, visibility 0.2s;
+      padding: 1rem;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal {
+      background: white;
+      max-width: 460px;
+      width: 100%;
+      border-radius: 32px;
+      padding: 2rem;
+      box-shadow: 0 30px 50px rgba(0, 0, 0, 0.2);
+      transform: translateY(12px);
+      transition: transform 0.2s;
+    }
+
+    .modal-overlay.active .modal {
+      transform: translateY(0);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-header h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    .close-modal {
+      background: none;
+      border: none;
+      font-size: 1.6rem;
+      color: #94a3b8;
+      cursor: pointer;
+      line-height: 1;
+      padding: 0.2rem;
+    }
+
+    .close-modal:hover {
+      color: #1e293b;
+    }
+
+    .fee-summary {
+      background: #f8fafc;
+      padding: 1rem 1.2rem;
+      border-radius: 18px;
+      margin-bottom: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 500;
+    }
+
+    .fee-summary .amount {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #2563eb;
+    }
+
+    .payment-methods {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .payment-option {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      border: 1px solid #e2e8f0;
+      padding: 0.9rem 1.2rem;
+      border-radius: 18px;
+      cursor: pointer;
+      transition: border 0.15s, background 0.15s;
+    }
+
+    .payment-option:hover {
+      background: #f8fafc;
+      border-color: #94a3b8;
+    }
+
+    .payment-option input[type="radio"] {
+      accent-color: #2563eb;
+      width: 18px;
+      height: 18px;
+    }
+
+    .payment-option i {
+      font-size: 1.3rem;
+      color: #2563eb;
+      width: 24px;
+    }
+
+    .card-details {
+      margin-top: 0.5rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .card-details input {
+      padding: 0.9rem 1rem;
+      border-radius: 14px;
+      border: 1px solid #e2e8f0;
+      font-size: 1rem;
+      width: 100%;
+      background: white;
+    }
+
+    .card-details input:focus {
+      outline: 2px solid #2563eb;
+      outline-offset: 1px;
+      border-color: transparent;
+    }
+
+    .row-2 {
+      display: flex;
+      gap: 0.8rem;
+    }
+
+    .row-2 input {
+      flex: 1;
+    }
+
+    .btn-pay {
+      width: 100%;
+      background: #0f172a;
+      color: white;
+      border: none;
+      padding: 1rem;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-bottom: 0.8rem;
+    }
+
+    .btn-pay:hover {
+      background: #1e293b;
+    }
+
+    .secure-note {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #64748b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+
+    /* success message */
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #0f172a;
+      color: white;
+      padding: 1rem 2rem;
+      border-radius: 60px;
+      font-weight: 500;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      z-index: 1100;
+      opacity: 0;
+      transition: transform 0.3s, opacity 0.3s;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast i {
+      color: #4ade80;
+      font-size: 1.2rem;
+    }
+
+    /* responsiveness */
+    @media (max-width: 700px) {
+      .navbar {
+        padding: 1rem 1.2rem;
+      }
+      .nav-links {
+        display: none;
+      }
+      .hero {
+        padding: 2rem 1.5rem;
+      }
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .container {
+        padding: 1.5rem 1rem 3rem;
+      }
+      .section-title h2 {
+        font-size: 1.6rem;
+      }
+      .fee-notice {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="logo">
+    <i class="fas fa-globe-americas"></i> GlobalJobs
+  </div>
+  <div class="nav-links">
+    <a href="#">Home</a>
+    <a href="#">Jobs</a>
+    <a href="#">Countries</a>
+    <a href="#">Support</a>
+  </div>
+  <div class="badge">
+    <i class="fas fa-shield-alt"></i> 100% verified
+  </div>
+</nav>
+
+<main class="container">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Work abroad.<br> <span>Apply with confidence.</span></h1>
+      <p>Connecting skilled professionals with international employers. One small application fee, endless global opportunities.</p>
+      <div class="fee-notice">
+        <i class="fas fa-circle-info"></i>
+        <div>
+          <strong>Application fee</strong>
+          <div class="fee-amount">$70 USD</div>
+          <small style="color: #64748b;">one-time, per application</small>
+        </div>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-icon"><i class="fas fa-briefcase"></i></div>
+        <div class="stat-text">2,400+ <small>active jobs</small></div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-icon"><i class="fas fa-plane"></i></div>
+        <div class="stat-text">38 <small>countries</small></div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-icon"><i class="fas fa-user-check"></i></div>
+        <div class="stat-text">94% <small>visa success</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Job listings -->
+  <div class="section-title">
+    <h2>Featured opportunities</h2>
+    <span><i class="fas fa-location-dot" style="margin-right: 6px;"></i> abroad</span>
+  </div>
+
+  <div class="job-grid" id="jobGrid">
+    <!-- job cards will be populated by JS -->
+  </div>
+</main>
+
+<!-- Payment Modal -->
+<div class="modal-overlay" id="paymentModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Complete application</h3>
+      <button class="close-modal" id="closeModalBtn">&times;</button>
+    </div>
+    <div class="fee-summary">
+      <span>Application fee</span>
+      <span class="amount">$70</span>
+    </div>
+
+    <div class="payment-methods">
+      <label class="payment-option">
+        <input type="radio" name="payment" value="card" checked>
+        <i class="fas fa-credit-card"></i>
+        <span>Credit / Debit Card</span>
+      </label>
+      <label class="payment-option">
+        <input type="radio" name="payment" value="paypal">
+        <i class="fab fa-paypal"></i>
+        <span>PayPal</span>
+      </label>
+    </div>
+
+    <div class="card-details" id="cardDetails">
+      <input type="text" placeholder="Card number" id="cardNumber" value="4242 4242 4242 4242">
+      <div class="row-2">
+        <input type="text" placeholder="MM/YY" value="12/28">
+        <input type="text" placeholder="CVC" value="123">
+      </div>
+      <input type="text" placeholder="Name on card" value="John Doe">
+    </div>
+
+    <button class="btn-pay" id="payNowBtn">
+      <i class="fas fa-lock"></i> Pay $70 & apply
+    </button>
+    <div class="secure-note">
+      <i class="fas fa-shield-halved"></i> Secure payment · 256-bit SSL
+    </div>
+  </div>
+</div>
+
+<!-- Toast notification -->
+<div class="toast" id="toast">
+  <i class="fas fa-circle-check"></i>
+  <span id="toastMessage">Payment successful! Application submitted.</span>
+</div>
+
+<script>
+  // ----- Job data (simulated) -----
+  const jobs = [
+    {
+      id: 1,
+      title: "Senior Frontend Developer",
+      company: "TechNova GmbH",
+      location: "Berlin, Germany",
+      type: "Full-time",
+      salary: "€75k – €90k",
+      icon: "fa-code"
+    },
+    {
+      id: 2,
+      title: "Registered Nurse",
+      company: "HealthBridge UK",
+      location: "London, UK",
+      type: "Full-time",
+      salary: "£38k – £45k",
+      icon: "fa-user-doctor"
+    },
+    {
+      id: 3,
+      title: "Civil Engineer",
+      company: "BuildRight Inc.",
+      location: "Toronto, Canada",
+      type: "Contract",
+      salary: "CAD 85k – 105k",
+      icon: "fa-hard-hat"
+    },
+    {
+      id: 4,
+      title: "Data Analyst",
+      company: "FinLogic",
+      location: "Sydney, Australia",
+      type: "Full-time",
+      salary: "AUD 95k – 115k",
+      icon: "fa-chart-line"
+    },
+    {
+      id: 5,
+      title: "Mechanical Engineer",
+      company: "AutoMotion AB",
+      location: "Gothenburg, Sweden",
+      type: "Full-time",
+      salary: "SEK 48k – 60k/mo",
+      icon: "fa-gear"
+    },
+    {
+      id: 6,
+      title: "English Teacher",
+      company: "GlobalEd",
+      location: "Tokyo, Japan",
+      type: "Contract",
+      salary: "¥280k – ¥350k/mo",
+      icon: "fa-chalkboard-user"
+    }
+  ];
+
+  const jobGrid = document.getElementById('jobGrid');
+  const modal = document.getElementById('paymentModal');
+  const closeModalBtn = document.getElementById('closeModalBtn');
+  const payNowBtn = document.getElementById('payNowBtn');
+  const toast = document.getElementById('toast');
+  const toastMessage = document.getElementById('toastMessage');
+  const cardDetails = document.getElementById('cardDetails');
+
+  let currentJobId = null;
+
+  // Render job cards
+  function renderJobs() {
+    jobGrid.innerHTML = jobs.map(job => `
+      <div class="job-card" data-job-id="${job.id}">
+        <div class="job-header">
+          <div class="company-logo">
+            <i class="fas ${job.icon}"></i>
+          </div>
+          <div>
+            <div class="job-title">${job.title}</div>
+            <div class="company-name"><i class="fas fa-building"></i> ${job.company}</div>
+          </div>
+        </div>
+        <div class="job-meta">
+          <span><i class="fas fa-location-dot"></i> ${job.location}</span>
+          <span><i class="fas fa-clock"></i> ${job.type}</span>
+        </div>
+        <div class="job-footer">
+          <div class="salary"><i class="fas fa-money-bill-wave"></i> ${job.salary}</div>
+          <button class="btn-apply" data-job-id="${job.id}">
+            Apply · $70 <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    `).join('');
+
+    // Attach event listeners to all apply buttons
+    document.querySelectorAll('.btn-apply').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const jobId = parseInt(btn.getAttribute('data-job-id'));
+        openPaymentModal(jobId);
+      });
+    });
+  }
+
+  // Open modal for a specific job
+  function openPaymentModal(jobId) {
+    currentJobId = jobId;
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden'; // prevent background scroll
+  }
+
+  // Close modal
+  function closeModal() {
+    modal.classList.remove('active');
+    document.body.style.overflow = '';
+    currentJobId = null;
+  }
+
+  // Show toast
+  function showToast(message) {
+    toastMessage.textContent = message;
+    toast.classList.add('show');
+    setTimeout(() => {
+      toast.classList.remove('show');
+    }, 3500);
+  }
+
+  // Simulate payment processing
+  function processPayment() {
+    // Basic validation (just visual – demo)
+    const cardNumber = document.getElementById('cardNumber')?.value.trim();
+    if (!cardNumber) {
+      alert('Please enter card details (demo fields pre-filled).');
+      return;
+    }
+
+    // Disable pay button to prevent double-click
+    payNowBtn.disabled = true;
+    payNowBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+
+    // Simulate network request
+    setTimeout(() => {
+      // Find job title for nice message
+      const job = jobs.find(j => j.id === currentJobId);
+      const jobTitle = job ? job.title : 'the position';
+
+      // Success actions
+      payNowBtn.disabled = false;
+      payNowBtn.innerHTML = '<i class="fas fa-lock"></i> Pay $70 & apply';
+
+      closeModal();
+
+      // Show success toast
+      showToast(`✅ $70 paid — application for "${jobTitle}" submitted!`);
+
+      // Reset card fields (optional)
+      if (document.getElementById('cardNumber')) {
+        document.getElementById('cardNumber').value = '4242 4242 4242 4242';
+      }
+
+      // Here you would normally redirect or send data to server.
+      console.log(`Payment of $70 processed for job ID: ${currentJobId} (${jobTitle})`);
+
+    }, 1300);
+  }
+
+  // Toggle card details based on payment method (PayPal hides card fields)
+  document.querySelectorAll('input[name="payment"]').forEach(radio => {
+    radio.addEventListener('change', (e) => {
+      if (e.target.value === 'paypal') {
+        cardDetails.style.opacity = '0.4';
+        cardDetails.style.pointerEvents = 'none';
+      } else {
+        cardDetails.style.opacity = '1';
+        cardDetails.style.pointerEvents = 'auto';
+      }
+    });
+  });
+
+  // Event listeners
+  closeModalBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+
+  payNowBtn.addEventListener('click', processPayment);
+
+  // Close with Escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('active')) {
+      closeModal();
+    }
+  });
+
+  // Initialize
+  renderJobs();
+</script>
+</body>
+</html>
